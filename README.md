@@ -1,0 +1,14 @@
+RumahCheck (HomeCheck) — Paspor Rumah Digital & Direktori Teknisi Terverifikasi BatamRumahCheck adalah aplikasi web berbasis Laravel 12.62.0 & MySQL yang berfungsi sebagai Paspor Rumah Digital serta ekosistem layanan inspeksi dan perawatan properti residensial di Kota Batam.Fitur UtamaPaspor Rumah Digital: Pencatatan riwayat aset rumah (AC, pompa air, kelistrikan, sanitasi) secara terpusat dan terstruktur.Smart Serial Lookup: Deteksi otomatis spesifikasi teknis perangkat berdasarkan nomor seri/model (contoh: AC Panasonic CS-ZN5WKP otomatis mengenali freon R32, daya 350W, dan kapasitas 5.000 BTU/h).Direktori Teknisi Terverifikasi & Tarif Jasa Baku Terkunci: Daftar teknisi terkurasi di wilayah Batam (Batam Center, Tiban, Batu Aji) dengan harga jasa standar yang dikunci sistem untuk mencegah mark-up sepihak.Log Servis Terverifikasi & Garansi 30 Hari: Setiap pekerjaan yang dicatat teknisi terverifikasi otomatis mengaktifkan masa garansi pengerjaan ulang selama 30 hari.Akumulasi Biaya & Pengingat Servis Berkala: Kalkulasi total biaya perawatan properti otomatis (siap ekspor untuk kebutuhan jual/sewa rumah) beserta notifikasi jadwal servis rutin.Persyaratan Sistem (System Requirements)PHP >= 8.2 (ekstensi: pdo_mysql, mbstring, openssl, tokenizer, xml, ctype, json)Composer >= 2.6MySQL >= 8.0 atau MariaDB >= 10.6Node.js & NPM (opsional, untuk kompilasi aset Vite/Tailwind CSS)Cara Instalasi dari Repositori GitHubClone repositori ini ke komputer lokal:git clone https://github.com/USERNAME_ANDA/rumahcheck.git
+cd rumahcheck
+Instal dependensi PHP (Composer):composer install
+Salin file konfigurasi .env dan buat Application Key:cp .env.example .env
+php artisan key:generate
+Atur koneksi database MySQL pada file .env:DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=rumahcheck_db
+DB_USERNAME=root
+DB_PASSWORD=
+Jalankan migrasi tabel dan data awal (seeder):php artisan migrate --seed
+Jalankan server pengembangan lokal:php artisan serve
+Buka browser dan akses: http://127.0.0.1:8000Akun Demo PengujianPeran (Role)EmailPasswordHak Akses UtamaPemilik Rumah (Homeowner)homeowner@rumahcheck.testpasswordKelola Paspor Rumah, Smart Serial Lookup, Pesan Teknisi, Pantau Biaya & GaransiTeknisi Terverifikasiteknisi@rumahcheck.testpasswordTerima Order Servis, Input Log Servis Terverifikasi, Lihat Tarif Jasa BakuPanduan Penggunaan LengkapLihat file TUTORIAL_PENGGUNAAN_RUMAHCHECK.txt pada repositori ini untuk petunjuk detail alur penggunaan aplikasi dari sisi Pemilik Rumah maupun Teknisi.Dikembangkan oleh: M Abiel Adiguna Putra (NIM: 2422011) — Program Studi Teknik Komputer, Institut Teknologi Batam (ITEBA).

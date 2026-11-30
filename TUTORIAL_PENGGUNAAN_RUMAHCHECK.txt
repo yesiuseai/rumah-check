@@ -1,0 +1,209 @@
+================================================================================
+
+PANDUAN PENGGUNAAN APLIKASI WEB RUMAHCHECK (HOMECHECK)
+
+Platform Paspor Rumah Digital & Servis Terverifikasi Kota Batam
+
+Versi Framework: Laravel 12.62.0 & MySQL
+
+================================================================================
+
+
+
+DAFTAR ISI:
+
+1. Persiapan & Menjalankan Aplikasi di Komputer Lokal
+
+2. Panduan Penggunaan untuk Pemilik Rumah (Homeowner)
+
+3. Panduan Penggunaan untuk Teknisi Terverifikasi
+
+4. Perintah Git untuk Mengunggah Proyek ke GitHub
+
+
+
+--------------------------------------------------------------------------------
+
+1. PERSIAPAN & MENJALANKAN APLIKASI DI KOMPUTER LOKAL
+
+--------------------------------------------------------------------------------
+
+Langkah 1: Pastikan Laragon / XAMPP (Apache & MySQL) sudah dalam status aktif.
+
+Langkah 2: Buat database kosong baru di phpMyAdmin dengan nama: rumahcheck_db
+
+Langkah 3: Buka terminal di dalam folder proyek RumahCheck, lalu jalankan:
+
+           - composer install
+
+           - cp .env.example .env
+
+           - php artisan key:generate
+
+           - php artisan migrate --seed
+
+           - php artisan serve
+
+Langkah 4: Buka browser (Chrome/Edge) dan kunjungi alamat:
+
+           http://127.0.0.1:8000
+
+
+
+--------------------------------------------------------------------------------
+
+2. PANDUAN PENGGUNAAN UNTUK PEMILIK RUMAH (HOMEOWNER)
+
+--------------------------------------------------------------------------------
+
+A. Login / Registrasi Akun Pemilik Rumah
+
+   - Klik menu "Masuk / Login" di pojok kanan atas halaman utama.
+
+   - Masukkan akun demo Homeowner (atau daftar akun baru dengan memilih role
+
+     "Pemilik Rumah"):
+
+     Email    : homeowner@rumahcheck.test
+
+     Password : password
+
+
+
+B. Membuat Paspor Rumah Digital
+
+   - Masuk ke menu "Paspor Rumah Saya" -> klik tombol "+ Tambah Properti".
+
+   - Isi identitas rumah (Nama Properti/Klaster, Alamat di Batam, Tipe Unit).
+
+   - Klik "Simpan Paspor Rumah". Sistem akan membuatkan ID Paspor unik untuk
+
+     rumah tersebut.
+
+
+
+C. Menambahkan Perangkat via Fitur "Smart Serial Lookup"
+
+   - Buka detail Paspor Rumah Anda, lalu klik "+ Tambah Perangkat Rumah".
+
+   - Pada kolom "Nomor Seri / Model Perangkat", ketik contoh kode model:
+
+     CS-ZN5WKP
+
+   - Sistem akan secara otomatis mendeteksi dan mengisi spesifikasi teknis:
+
+     * Merek & Tipe : Panasonic Standard 0.5 PK
+
+     * Jenis Freon  : R32
+
+     * Konsumsi Daya: 350 Watt (5.000 BTU/h)
+
+     * Siklus Servis: Setiap 90 Hari
+
+   - Klik "Simpan ke Paspor". Jadwal pengingat servis berkala akan aktif otomatis.
+
+
+
+D. Memesan Teknisi Terverifikasi dengan Tarif Jasa Baku Terkunci
+
+   - Buka menu "Direktori Teknisi" -> pilih area layanan (misal: Batam Center).
+
+   - Pilih teknisi terverifikasi yang tersedia (terlihat nomor ID & rating).
+
+   - Pilih jenis layanan (misal: Cuci AC 0.5 - 1 PK).
+
+   - Perhatikan bahwa "Tarif Jasa Baku" (contoh: Rp 85.000) sudah dikunci oleh
+
+     sistem sehingga biaya tidak dapat dinaikkan sepihak di lokasi.
+
+   - Klik "Buat Pesanan Servis".
+
+
+
+E. Memantau Akumulasi Biaya & Garansi Pekerjaan 30 Hari
+
+   - Setelah teknisi menyelesaikan pekerjaan dan mengirim laporan, status order
+
+     berubah menjadi "Selesai & Terverifikasi".
+
+   - Badge "Garansi Aktif 30 Hari" akan muncul pada riwayat perangkat Anda.
+
+   - Buka tab "Ringkasan Biaya" untuk melihat total akumulasi pengeluaran
+
+     perawatan rumah yang dapat diunduh sebagai bukti rekam jejak properti.
+
+
+
+--------------------------------------------------------------------------------
+
+3. PANDUAN PENGGUNAAN UNTUK TEKNISI TERVERIFIKASI
+
+--------------------------------------------------------------------------------
+
+A. Login Akun Teknisi
+
+   - Masuk melalui halaman Login menggunakan kredensial teknisi terverifikasi:
+
+     Email    : teknisi@rumahcheck.test
+
+     Password : password
+
+
+
+B. Menerima & Memproses Order Servis
+
+   - Pada Dashboard Teknisi, lihat daftar "Permintaan Servis Masuk".
+
+   - Periksa detail lokasi klaster, spesifikasi unit perangkat dari Paspor Rumah
+
+     pelanggan, serta rincian Tarif Jasa Baku yang berlaku.
+
+   - Klik "Terima Pekerjaan" saat menuju lokasi pelanggan.
+
+
+
+C. Mengisi Log Servis Terverifikasi
+
+   - Setelah perbaikan/perawatan selesai, klik tombol "Input Log Servis".
+
+   - Isi catatan teknis pengerjaan (misal: tekanan freon, kondisi kelistrikan,
+
+     komponen yang dibersihkan/diganti) dan konfirmasi tarif baku sistem.
+
+   - Klik "Kirim & Verifikasi Log". Data langsung tersimpan permanen ke dalam
+
+     Paspor Rumah Digital pemilik rumah beserta aktivasi garansi 30 hari.
+
+
+
+--------------------------------------------------------------------------------
+
+4. PERINTAH GIT UNTUK MENGUNGGAH PROYEK KE GITHUB
+
+--------------------------------------------------------------------------------
+
+Jalankan perintah berikut secara berurutan di terminal folder proyek Anda
+
+(pastikan file .env sudah tercantum di dalam .gitignore):
+
+
+
+  git init
+
+  git add .
+
+  git commit -m "Upload MVP RumahCheck Laravel 12.62.0 dan panduan penggunaan"
+
+  git branch -M main
+
+  git remote add origin https://github.com/USERNAME_ANDA/rumahcheck.git
+
+  git push -u origin main
+
+
+
+================================================================================
+
+Disusun oleh: M Abiel Adiguna Putra (NIM: 2422011) - Teknik Komputer ITEBA
+
+================================================================================
